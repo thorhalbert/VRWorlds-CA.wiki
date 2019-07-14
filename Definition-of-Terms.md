@@ -1,4 +1,6 @@
 #   quantum
+Divide the year into somewhat equal slices.   Remainder days get ended to the last period.
+
 if < 1, then year is multiplied by this to get divide year into integer sections
           These are divided up into into an integer number of days
 
@@ -8,15 +10,13 @@ Initially quantum will be set to a small number to force the rollover code to be
 
 #   load
 number of signers to be made for each period.   The more signers, the fewer
-end-certificated would be invalidated if a signer must be revoked/repudiated
+end-certificates would be invalidated if a signer must be revoked/repudiated.
 
 #   egress/backup
-an output from the system.   This is encrypted via the provided public key so can only be
+These are the outputs from the system, ultimately as a series of tar files.   
+The passphrase database is encrypted via the provided public key so it can only be
 read by the possessor of the private key.   Egress and backup are very similar, except that
-backup contains the root certs and the egress is not.  These will be tar files where every
-file containing passphrases or private keys is encrypted (which will be encrypted twice --
-once with a new unique passphrase, and also with the public key).  Unencrypted key files are
-never supposed to be written to disk.
+backup contains the root certs private keys and the egress does not.  
 
 * Egress is intended to be shipped to a server which will assimilate it
 * Backup is for disaster recovery (loss of HSM or even forgetting the passphrase)
