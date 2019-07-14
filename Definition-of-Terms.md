@@ -1,5 +1,5 @@
 #   quantum
-Divide the year into somewhat equal slices.   Remainder days get ended to the last period.
+Divide the year into somewhat equal slices.   Remainder days get added to the last period.
 
 if < 1, then year is multiplied by this to get divide year into integer sections
           These are divided up into into an integer number of days
